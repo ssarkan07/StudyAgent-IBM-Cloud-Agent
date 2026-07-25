@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyMind AI — Intelligent Multi-Agent Study Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.08L4.09 10.5 12 5.92l7.91 4.58L12 15.08zM1 21h22v2H1z"/></svg>
+        </div>
+        Study<span>Mind</span> AI
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#agents">Agents</a></li>
+        <li><a href="#upload">Upload Files</a></li>
+        <li><a href="#agent-chat">Study Chatbot</a></li>
+        <li><a href="#technology">WatsonX Diagnostics</a></li>
+        <li><a href="#agent-chat" class="nav-cta">Start Chatting</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text" data-aos>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Powered by IBM WatsonX Orchestrate Multi-Agent
+        </div>
+        <h1>Your AI-Powered<br/><em>Study Chatbot</em>,<br/>Always Ready</h1>
+        <p>Upload your notes, textbooks, and slides — then chat with specialist AI agents to build study plans, explain complex topics, and solve document questions instantly.</p>
+        <div class="hero-buttons">
+          <a href="#agent-chat" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            Launch Study Chatbot
+          </a>
+          <a href="#upload" class="btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+            Upload Documents
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num" data-count="3">0</span>
+            <span class="stat-label">Specialist Agents</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="20">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">File Formats</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="99">0</span><span class="stat-suffix">%</span>
+            <span class="stat-label">Accuracy Rate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-aos>
+        <div class="chat-window">
+          <div class="chat-win-header">
+            <div class="win-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="win-title">StudyMind Agent Suite</span>
+            <span class="win-status"><span class="pulse"></span>Live Engine</span>
+          </div>
+          <div class="chat-messages" id="demoChatMessages">
+            <div class="msg agent">
+              <div class="msg-avatar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+              </div>
+              <div class="bubble">Hi! I'm your Study Chatbot. Select an agent or ask me anything — I'll route your question to the best specialist agent. 📚</div>
+            </div>
+            <div class="msg user">
+              <div class="bubble">I uploaded my Biology PDF. Can you summarize Chapter 3?</div>
+            </div>
+            <div class="msg agent">
+              <div class="msg-avatar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+              </div>
+              <div class="bubble">📄 <strong>Document Agent</strong>: Chapter 3 covers Cell Respiration: glycolysis, Krebs cycle, and oxidative phosphorylation.</div>
+            </div>
+            <div class="msg user">
+              <div class="bubble">Create a 2-week study plan for my Biology exam. 📅</div>
+            </div>
+            <div class="msg agent typing-parent">
+              <div class="msg-avatar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+              </div>
+              <div class="bubble typing-bubble">
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-card card1">
+          <div class="fc-icon purple">📄</div>
+          <div>
+            <div class="fc-title">Document Agent</div>
+            <div class="fc-val">Biology_Ch3.pdf <span>parsed</span></div>
+            <div class="fc-bar"><div class="fc-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div class="floating-card card2">
+          <div class="fc-icon blue">🗓️</div>
+          <div>
+            <div class="fc-title">Planner Agent</div>
+            <div class="fc-val">14-day schedule <span>ready</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRUSTED BAR ── -->
+  <div class="trusted-bar">
+    <div class="trusted-inner">
+      <span class="trusted-label">Powered By</span>
+      <div class="trusted-logos">
+        <div class="t-logo ibm-logo">IBM</div>
+        <span class="t-sep">WatsonX Orchestrate</span>
+        <span class="t-sep">IBM Cloud · au-syd</span>
+        <span class="t-sep">Multi-Agent AI Engine</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head" data-aos>
+        <span class="pill">Process</span>
+        <h2>How StudyMind Works</h2>
+        <p>Three steps from document to deep understanding — powered by a collaborative multi-agent AI system.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" data-aos>
+          <div class="step-num">01</div>
+          <div class="step-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+          </div>
+          <h3>Upload Your Materials</h3>
+          <p>Drag and drop PDFs, Word docs, slides, or notes. The Document Agent parses and indexes everything instantly.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card" data-aos>
+          <div class="step-num">02</div>
+          <div class="step-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <h3>Ask Anything</h3>
+          <p>Type your question naturally. The orchestrator routes it to the Planner, Study, or Document agent automatically.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card" data-aos>
+          <div class="step-num">03</div>
+          <div class="step-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </div>
+          <h3>Learn & Progress</h3>
+          <p>Get summaries, interactive quizzes, study schedules, and concept explanations in real-time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THREE AGENTS ── -->
+  <section class="section section-alt" id="agents">
+    <div class="container">
+      <div class="section-head" data-aos>
+        <span class="pill pill-purple">Multi-Agent System</span>
+        <h2>Three Specialist Agents, One Chatbot</h2>
+        <p>IBM WatsonX Orchestrate coordinates three dedicated AI agents — each an expert in its domain, working together seamlessly.</p>
+      </div>
+      <div class="agents-grid">
+
+        <div class="agent-card agent-planner" data-aos>
+          <div class="agent-card-header">
+            <div class="agent-icon-wrap purple">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+            </div>
+            <div>
+              <div class="agent-name">Planner Agent</div>
+              <div class="agent-role">Study Schedule Architect</div>
+            </div>
+            <span class="agent-badge purple-badge">Active</span>
+          </div>
+          <p>Builds personalised, adaptive study schedules based on your exam dates, subject difficulty, and available hours.</p>
+          <ul class="agent-features">
+            <li><span class="dot-check">✓</span> Smart exam countdown plans</li>
+            <li><span class="dot-check">✓</span> Daily & weekly time blocking</li>
+            <li><span class="dot-check">✓</span> Spaced repetition scheduling</li>
+          </ul>
+          <button class="btn-agent-select" onclick="selectAgentFromCard('planner')">Chat with Planner →</button>
+        </div>
+
+        <div class="agent-card agent-study" data-aos>
+          <div class="agent-card-header">
+            <div class="agent-icon-wrap blue">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.08L4.09 10.5 12 5.92l7.91 4.58L12 15.08zM1 21h22v2H1z"/></svg>
+            </div>
+            <div>
+              <div class="agent-name">Study Agent</div>
+              <div class="agent-role">Knowledge & Quiz Expert</div>
+            </div>
+            <span class="agent-badge blue-badge">Active</span>
+          </div>
+          <p>Explains complex topics in plain language, generates practice quizzes, creates flashcard sets, and solves problems.</p>
+          <ul class="agent-features">
+            <li><span class="dot-check">✓</span> Concept explanations at any level</li>
+            <li><span class="dot-check">✓</span> Auto-generated quizzes & flashcards</li>
+            <li><span class="dot-check">✓</span> Step-by-step problem solving</li>
+          </ul>
+          <button class="btn-agent-select" onclick="selectAgentFromCard('study')">Chat with Study Expert →</button>
+        </div>
+
+        <div class="agent-card agent-doc" data-aos>
+          <div class="agent-card-header">
+            <div class="agent-icon-wrap green">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15h8v2H8zm0-4h8v2H8zm0-4h5v2H8z"/></svg>
+            </div>
+            <div>
+              <div class="agent-name">Document Agent</div>
+              <div class="agent-role">File Analysis Specialist</div>
+            </div>
+            <span class="agent-badge green-badge">Active</span>
+          </div>
+          <p>Reads, indexes, and understands your uploaded documents. Ask questions directly about your files with instant citations.</p>
+          <ul class="agent-features">
+            <li><span class="dot-check">✓</span> PDF, DOCX, PPTX, image parsing</li>
+            <li><span class="dot-check">✓</span> Chapter & section summaries</li>
+            <li><span class="dot-check">✓</span> Key term extraction & glossaries</li>
+          </ul>
+          <button class="btn-agent-select" onclick="selectAgentFromCard('document')">Chat with Document Agent →</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── UPLOAD SECTION ── -->
+  <section class="section" id="upload">
+    <div class="container">
+      <div class="upload-layout">
+        <div class="upload-info" data-aos>
+          <span class="pill">Document Agent</span>
+          <h2>Upload Your Study Materials</h2>
+          <p>Drop any file — your PDF textbook, lecture slides, or notes. The Document Agent reads and parses it so you can ask questions directly in the chatbot below.</p>
+          <ul class="check-list">
+            <li><span class="check-icon">✓</span> PDF textbooks and research papers</li>
+            <li><span class="check-icon">✓</span> Word documents and lecture notes</li>
+            <li><span class="check-icon">✓</span> PowerPoint slides</li>
+            <li><span class="check-icon">✓</span> Plain text and Markdown files</li>
+          </ul>
+        </div>
+
+        <div class="upload-zone-wrap" data-aos>
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon-wrap">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+            </div>
+            <div class="upload-title">Drop your study files here</div>
+            <div class="upload-sub">or click to browse from your computer</div>
+            <div class="upload-formats">PDF · DOCX · PPTX · JPG · PNG · TXT</div>
+            <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.md,.csv" />
+            <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+              Choose Files
+            </button>
+          </div>
+          <div class="file-list" id="fileList"></div>
+          <div class="upload-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            Uploaded files automatically attach to your Study Chatbot session for instant Q&amp;A.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LIVE INTERACTIVE STUDY CHATBOT ── -->
+  <section class="section agent-section" id="agent-chat">
+    <div class="container">
+      <div class="agent-layout">
+        
+        <div class="agent-info" data-aos>
+          <span class="pill">Interactive AI Agent</span>
+          <h2>Your Intelligent Study Chatbot</h2>
+          <p>Select a specialist agent or let the Master Orchestrator route your prompt to the best AI sub-agent.</p>
+
+          <!-- Agent Selection Switcher Pills -->
+          <div class="agent-selector-box">
+            <div class="selector-title">Select Target Specialist Agent:</div>
+            <div class="agent-pills">
+              <button class="agent-pill active" data-agent="master" onclick="setChatAgent('master')">
+                <span class="pill-dot gradient"></span> Master Orchestrator
+              </button>
+              <button class="agent-pill" data-agent="planner" onclick="setChatAgent('planner')">
+                <span class="pill-dot purple"></span> Planner Agent
+              </button>
+              <button class="agent-pill" data-agent="study" onclick="setChatAgent('study')">
+                <span class="pill-dot blue"></span> Study Agent
+              </button>
+              <button class="agent-pill" data-agent="document" onclick="setChatAgent('document')">
+                <span class="pill-dot green"></span> Document Agent
+              </button>
+            </div>
+          </div>
+
+          <div class="agent-routing-info">
+            <div class="routing-title">System Status</div>
+            <div class="routing-row">
+              <span class="routing-dot green"></span>
+              <span class="routing-key">StudyMind AI Engine</span>
+              <span class="routing-val" id="engineStatusLabel">Active &amp; Ready</span>
+            </div>
+            <div class="routing-row">
+              <span class="routing-dot blue"></span>
+              <span class="routing-key">WatsonX Orchestrate</span>
+              <span class="routing-val" id="watsonxStatusLabel">Checking status…</span>
+            </div>
+            <button class="btn-diag-link" onclick="openDiagnosticModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+              View WatsonX CORS Diagnostic
+            </button>
+          </div>
+        </div>
+
+        <!-- Chatbot Container Widget -->
+        <div class="agent-widget chatbot-widget" data-aos>
+          
+          <!-- Widget Header -->
+          <div class="widget-header">
+            <div class="widget-avatar-wrap">
+              <div class="widget-avatar" id="activeAgentAvatar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+              </div>
+            </div>
+            <div class="widget-header-info">
+              <div class="widget-name" id="activeAgentName">Master Study Orchestrator</div>
+              <div class="widget-sub">
+                <span class="pulse-green"></span>
+                <span id="activeAgentSub">Collaborative Multi-Agent System</span>
+              </div>
+            </div>
+            <div class="widget-actions">
+              <button class="btn-icon" title="Clear Conversation" onclick="clearChatStream()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Action Prompt Chips Bar -->
+          <div class="quick-chips-bar">
+            <button class="chip" onclick="sendQuickPrompt('Create a 2-week exam study schedule for my subjects')">📅 2-Week Study Plan</button>
+            <button class="chip" onclick="sendQuickPrompt('Summarise key points from my uploaded documents')">📚 Summarise Documents</button>
+            <button class="chip" onclick="sendQuickPrompt('Generate a 5-question practice quiz on this topic')">❓ Generate Quiz</button>
+            <button class="chip" onclick="sendQuickPrompt('Explain this concept with a simple analogy')">💡 Explain Concept</button>
+          </div>
+
+          <!-- Attached Document Notification Bar -->
+          <div class="attached-docs-bar" id="attachedDocsBar" style="display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/></svg>
+            <span id="attachedDocsCount">0 Documents Attached</span>
+          </div>
+
+          <!-- Embedded WatsonX Container placeholder (mounts if live embed succeeds) -->
+          <div id="wxo-chat-root" style="display:none;"></div>
+
+          <!-- Interactive Chat Message Stream -->
+          <div class="chatbot-stream" id="chatStream">
+            <div class="chat-msg agent-msg">
+              <div class="msg-avatar-icon gradient-avatar">🤖</div>
+              <div class="msg-content">
+                <div class="msg-sender">StudyMind Master Agent</div>
+                <div class="msg-bubble">
+                  Welcome to <strong>StudyMind AI</strong>! I am your intelligent study assistant. 
+                  <br/><br/>
+                  How can I help you today? You can upload study materials, ask for a personalized <strong>study schedule</strong>, get <strong>concept explanations</strong>, or generate <strong>practice quizzes</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Input Form -->
+          <form class="chatbot-input-form" id="chatForm" onsubmit="handleChatSubmit(event)">
+            <input type="text" id="chatInput" placeholder="Ask your study question or request a study plan..." autocomplete="off" />
+            <button type="submit" class="btn-chat-send" id="btnSend">
+              <span>Send</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── IBM TECHNOLOGY & DIAGNOSTICS SECTION ── -->
+  <section class="section ibm-section" id="technology">
+    <div class="container">
+      <div class="ibm-layout">
+        <div class="ibm-text" data-aos>
+          <span class="pill">Technology &amp; Integration</span>
+          <h2>Built on IBM WatsonX Orchestrate</h2>
+          <p>StudyMind runs on IBM's enterprise-grade multi-agent AI platform. The Orchestrator intelligently routes each student query to the most capable specialist agent.</p>
+          <p class="ibm-note">Deployed on IBM Cloud · Region: au-syd · Agent ID: b1092993-c19c-445b-b8e5-7ce77843b5d1</p>
+          <div class="tech-tags">
+            <span class="tag">IBM WatsonX</span>
+            <span class="tag">Orchestrate</span>
+            <span class="tag">Multi-Agent AI</span>
+            <span class="tag">FastAPI Proxy</span>
+            <span class="tag">IBM Cloud</span>
+          </div>
+        </div>
+        <div class="ibm-card-wrap" data-aos>
+          <div class="ibm-card">
+            <div class="ibm-card-header">
+              <div class="ibm-logo-box">IBM</div>
+              <div>
+                <div class="ibm-card-title">WatsonX Orchestrate Status</div>
+                <div class="ibm-card-sub">Live Diagnostic System</div>
+              </div>
+            </div>
+            <div class="tech-rows">
+              <div class="tech-row">
+                <span class="tr-label">Orchestrator Agent</span>
+                <span class="tr-tag">Master Study Agent</span>
+              </div>
+              <div class="tech-row">
+                <span class="tr-label">Planner Sub-Agent</span>
+                <span class="tr-tag purple-tag">Planner Agent</span>
+              </div>
+              <div class="tech-row">
+                <span class="tr-label">Study Sub-Agent</span>
+                <span class="tr-tag blue-tag">Study Agent</span>
+              </div>
+              <div class="tech-row">
+                <span class="tr-label">Document Sub-Agent</span>
+                <span class="tr-tag green-tag">Document Agent</span>
+              </div>
+              <div class="tech-row">
+                <span class="tr-label">WatsonX Host Endpoint</span>
+                <span class="tr-tag" id="diagHostTag">au-syd.watson-orchestrate</span>
+              </div>
+              <div class="tech-row">
+                <span class="tr-label">Integration Guidance</span>
+                <button class="btn-row-action" onclick="openDiagnosticModal()">Check CORS Setup →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DIAGNOSTIC MODAL ── -->
+  <div class="modal-overlay" id="diagnosticModal" onclick="closeDiagnosticModal(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🛠️ IBM WatsonX Orchestrate Diagnostic &amp; CORS Solution Guide</h3>
+        <button class="btn-close-modal" onclick="document.getElementById('diagnosticModal').classList.remove('open')">✕</button>
+      </div>
+      <div class="modal-body" id="diagModalContent">
+        <p>Loading connection diagnostics…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo footer-logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            </div>
+            Study<span>Mind</span> AI
+          </a>
+          <p>Your AI-powered study chatbot — upload documents, ask questions, and get study plans with IBM WatsonX technology.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#agents">Our Agents</a></li>
+            <li><a href="#agent-chat">Study Chatbot</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Agents</h4>
+          <ul>
+            <li><a href="#agents">Planner Agent</a></li>
+            <li><a href="#agents">Study Agent</a></li>
+            <li><a href="#agents">Document Agent</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Technology</h4>
+          <ul>
+            <li><a href="#technology">IBM WatsonX</a></li>
+            <li><a href="#technology">AI Orchestrate</a></li>
+            <li><a href="#technology">IBM Cloud</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 StudyMind AI. All rights reserved.</span>
+        <span>Powered by IBM WatsonX Orchestrate · au-syd</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+  <!-- IBM WatsonX Orchestrate — embedded multi-agent chat loader -->
+  <script>
+    window.wxOConfiguration = {
+      orchestrationID:    "e1d0607edf4346f7bed5077a53e55500_2e252bcb-7763-457e-b40d-7847600bc951",
+      hostURL:            "https://au-syd.watson-orchestrate.cloud.ibm.com",
+      rootElementID:      "wxo-chat-root",
+      deploymentPlatform: "ibmcloud",
+      crn:                "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/e1d0607edf4346f7bed5077a53e55500:2e252bcb-7763-457e-b40d-7847600bc951::",
+      chatOptions: {
+        agentId: "b1092993-c19c-445b-b8e5-7ce77843b5d1"
+      }
+    };
+    setTimeout(function () {
+      try {
+        var s = document.createElement('script');
+        s.src = window.wxOConfiguration.hostURL + '/wxochat/wxoLoader.js?embed=true';
+        s.addEventListener('load', function () { 
+          if (window.wxoLoader && typeof wxoLoader.init === 'function') {
+            wxoLoader.init(); 
+            var el = document.getElementById('wxo-chat-root');
+            if (el && el.children.length > 0) {
+              el.style.display = 'block';
+            }
+          }
+        });
+        s.addEventListener('error', function() {
+          console.warn("WatsonX Orchestrate wxoLoader.js blocked or unreachable. StudyMind fallback chatbot active.");
+        });
+        document.head.appendChild(s);
+      } catch (err) {
+        console.warn("WatsonX script initialization note:", err);
+      }
+    }, 500);
+  </script>
+
+</body>
+</html>
